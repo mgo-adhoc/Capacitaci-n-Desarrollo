@@ -6,8 +6,7 @@
         <field name="arch" type="xml">
             <list string="Objetivos">
                 <field name="name"/>
-                <field name="team_id"/>
-                <field name="period_id"/>
+                <field name="responsible_id"/>
                 <field name="progress" widget="progressbar"/> </list>
         </field>
     </record>
@@ -27,8 +26,7 @@
                     </div>
                     <group>
                         <group>
-                            <field name="team_id" options="{'no_create': True}"/>
-                            <field name="period_id"/>
+                            <field name="responsible_id" options="{'no_create': True}"/>
                         </group>
                         <group>
                             <field name="progress" widget="percentpie"/> </group>
@@ -51,9 +49,6 @@
                                 <field name="video_url_mid" widget="url" placeholder="Link Loom Seguimiento"/>
                                 <field name="video_url_end" widget="url" placeholder="Link Loom Cierre"/>
                             </group>
-                        </page>
-                        <page string="Lineamientos" name="description">
-                            <field name="description" placeholder="Escribe aquí la estrategia para este objetivo..."/>
                         </page>
                     </notebook>
                 </sheet>

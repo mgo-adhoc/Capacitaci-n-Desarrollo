@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_okr_okr_list" model="ir.ui.view">
+        <field name="name">okr.okr.list</field>
+        <field name="model">okr.okr</field>
+        <field name="arch" type="xml">
+            <list string="OKRs">
+                <field name="name"/>
+                <field name="level" widget="badge" decoration-info="level == 'organization'" decoration-warning="level == 'team'" decoration-success="level == 'individual'"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
+                <field name="cadence"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="parent_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_okr_okr_form" model="ir.ui.view">
+        <field name="name">okr.okr.form</field>
+        <field name="model">okr.okr</field>
+        <field name="arch" type="xml">
+            <form string="OKR">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="OKR Title"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="main_details">
+                            <field name="level"/>
+                            <field name="responsible_id" widget="many2one_avatar_user"/>
+                            <field name="parent_id" placeholder="Parent OKR (Hierarchy)"/>
+                        </group>
+                        <group name="cadence_details">
+                            <field name="cadence"/>
+                            <field name="year"/>
+                            <field name="quarter" invisible="cadence == 'annual'" required="cadence == 'quarterly'"/>
+                            <label for="date_start" string="Validity Period"/>
+                            <div class="o_row">
+                                <field name="date_start" readonly="1"/> - 
+                                <field name="date_end" readonly="1"/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Objectives" name="objectives">
+                            <field name="objective_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="responsible_id" widget="many2one_avatar_user"/>
+                                    <field name="type_obj"/>
+                                    <field name="progress" widget="progressbar" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Child OKRs" name="sub_okrs">
+                            <field name="child_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="level"/>
+                                    <field name="responsible_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_okr_okr" model="ir.actions.act_window">
+        <field name="name">OKRs</field>
+        <field name="res_model">okr.okr</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first OKR!
+            </p>
+            <p>
+                Define your Organization, Team or Individual goals.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -3,6 +3,7 @@
     <menuitem id="menu_okr_root" name="OKRs" sequence="10" web_icon="fa fa-bullseye,#FFFFFF,#00A09D"/>
 
     <menuitem id="menu_okr_main" name="Gestión" parent="menu_okr_root" sequence="10"/>
+    <menuitem id="menu_okr_okr" name="OKRs" parent="menu_okr_main" action="action_okr_okr" sequence="5"/>
     <menuitem id="menu_okr_objective" name="Objetivos de Equipo" parent="menu_okr_main" action="action_okr_objective" sequence="10"/>
     <menuitem id="menu_okr_key_result" name="Key Results (KRs)" parent="menu_okr_main" action="action_okr_key_result" sequence="20"/>
 

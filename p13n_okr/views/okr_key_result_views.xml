@@ -7,6 +7,8 @@
             <list string="Key Results">
                 <field name="name"/>
                 <field name="objective_id"/>
+                <field name="state"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
                 <field name="target_value"/>
                 <field name="current_value"/>
                 <field name="weight"/>
@@ -24,6 +26,8 @@
                     <group>
                         <field name="name"/>
                         <field name="objective_id"/>
+                        <field name="state"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
                     </group>
                     <group>
                         <field name="target_value"/>

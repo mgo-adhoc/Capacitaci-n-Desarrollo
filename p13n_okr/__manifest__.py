@@ -6,8 +6,9 @@
     'license': 'AGPL-3',
     'depends': ['base', 'hr'],
     'data': [
+        'security/okr_security.xml',
         'security/ir.model.access.csv',
-        'views/okr_period_views.xml',
+        'views/okr_okr_views.xml',
         'views/okr_objective_views.xml',
         'views/okr_key_result_views.xml',
         'views/okr_menus.xml',
