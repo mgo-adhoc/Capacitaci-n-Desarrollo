@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_okr_objective_tree" model="ir.ui.view">
+        <field name="name">okr.objective.tree</field>
+        <field name="model">okr.objective</field>
+        <field name="arch" type="xml">
+            <list string="Objetivos">
+                <field name="name"/>
+                <field name="team_id"/>
+                <field name="period_id"/>
+                <field name="progress" widget="progressbar"/> </list>
+        </field>
+    </record>
+
+    <record id="view_okr_objective_form" model="ir.ui.view">
+        <field name="name">okr.objective.form</field>
+        <field name="model">okr.objective</field>
+        <field name="arch" type="xml">
+            <form string="Objetivo">
+                <header>
+                    </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ej: Robustez del Equipo de Consultoría"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="team_id" options="{'no_create': True}"/>
+                            <field name="period_id"/>
+                        </group>
+                        <group>
+                            <field name="progress" widget="percentpie"/> </group>
+                    </group>
+                    <notebook>
+                        <page string="Key Results (KRs)" name="key_results">
+                            <field name="kr_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="target_value"/>
+                                    <field name="current_value"/>
+                                    <field name="weight"/>
+                                    <field name="progress" widget="progressbar"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Seguimiento (Videos)" name="videos">
+                            <group>
+                                <field name="video_url_config" widget="url" placeholder="Link Loom Configuración"/>
+                                <field name="video_url_mid" widget="url" placeholder="Link Loom Seguimiento"/>
+                                <field name="video_url_end" widget="url" placeholder="Link Loom Cierre"/>
+                            </group>
+                        </page>
+                        <page string="Lineamientos" name="description">
+                            <field name="description" placeholder="Escribe aquí la estrategia para este objetivo..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_okr_objective" model="ir.actions.act_window">
+        <field name="name">Objetivos</field>
+        <field name="res_model">okr.objective</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

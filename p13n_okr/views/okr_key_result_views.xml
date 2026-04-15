@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_okr_key_result_list" model="ir.ui.view">
+        <field name="name">okr.key.result.list</field>
+        <field name="model">okr.key_result</field>
+        <field name="arch" type="xml">
+            <list string="Key Results">
+                <field name="name"/>
+                <field name="objective_id"/>
+                <field name="target_value"/>
+                <field name="current_value"/>
+                <field name="weight"/>
+                <field name="progress" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_okr_key_result_form" model="ir.ui.view">
+        <field name="name">okr.key.result.form</field>
+        <field name="model">okr.key_result</field>
+        <field name="arch" type="xml">
+            <form string="Key Result">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="objective_id"/>
+                    </group>
+                    <group>
+                        <field name="target_value"/>
+                        <field name="current_value"/>
+                        <field name="weight"/>
+                    </group>
+                    <group>
+                        <field name="progress" widget="percentpie"/> </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_okr_key_result_search" model="ir.ui.view">
+        <field name="name">okr.key.result.search</field>
+        <field name="model">okr.key_result</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Key Results">
+                <field name="name"/>
+                <field name="objective_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_okr_key_result" model="ir.actions.act_window">
+        <field name="name">Key Results</field>
+        <field name="res_model">okr.key_result</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
