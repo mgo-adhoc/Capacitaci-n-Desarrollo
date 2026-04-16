@@ -1,31 +1,63 @@
 <odoo>
+
+<!-- categoria para agrupar permisos-->
 <record id="module_category_okr" model="ir.module.category">
         <field name="name">OKR Management</field>
-        <field name="description">Helps you manage OKRs, Objectives and KRs.</field>
         <field name="sequence">10</field>
     </record>
 
+    <record id="res_groups_privilege_okr" model="res.groups.privilege">
+        <field name="name">OKR Management</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="module_category_okr"/>
+    </record>
+
+    <!-- creo un user que debe ser como minimo un base.roup user osea un usuario inTerno -->
     <record id="group_okr_user" model="res.groups">
         <field name="name">User</field>
-        <field name="category_id" ref="module_category_okr"/>
+        <field name="privilege_id" ref="res_groups_privilege_okr"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
     
+    <!-- creo un manager que hereda los permisos del user -->
     <record id="group_okr_manager" model="res.groups">
         <field name="name">Manager</field>
-        <field name="category_id" ref="module_category_okr"/>
+        <field name="privilege_id" ref="res_groups_privilege_okr"/>
         <field name="implied_ids" eval="[(4, ref('group_okr_user'))]"/>
     </record>
 
-    <record id="rule_okr_responsible_edit" model="ir.rule">
-        <field name="name">Responsible can edit own OKR</field>
-        <field name="model_id" ref="model_okr_okr"/>
-        <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
-        <field name="perm_read" eval="1"/>
-        <field name="perm_write" eval="1"/>
-        <field name="perm_create" eval="1"/>
-        <field name="perm_unlink" eval="0"/>
-        <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
-    </record>
+    <!-- reglas para cumplir con el req de que un usuario pueda editar sus propios OKR, Objetivos y Resultados Clave -->
+    <record id="rule_okr_okr_responsible_edit" model="ir.rule">
+            <field name="name">Responsible can edit own OKR</field>
+            <field name="model_id" ref="model_okr_okr"/>
+            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_okr_objective_responsible_edit" model="ir.rule">
+            <field name="name">Responsible can edit own Objective</field>
+            <field name="model_id" ref="model_okr_objective"/>
+            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_okr_key_result_responsible_edit" model="ir.rule">
+            <field name="name">Responsible can edit own Key Result</field>
+            <field name="model_id" ref="model_okr_key_result"/>
+            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
+        </record>
 
 </odoo>
