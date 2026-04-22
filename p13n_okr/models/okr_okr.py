@@ -24,6 +24,28 @@ class OkrOKR(models.Model):
 
     objective_ids = fields.One2many('okr.objective', 'okr_id', string='Objectives')
 
+    # referencia a un proyecto
+    project_id = fields.Many2one('project.project', string='Related Project', readonly=True)
+
+    def action_create_project(self):
+        """Crea un proyecto relacionado con este OKR"""
+        self.ensure_one()
+        if not self.project_id:
+            new_project = self.env['project.project'].sudo().create({
+                'name': f"Project: {self.name}",
+                'user_id': self.responsible_id.user_id.id if self.responsible_id else False,
+            })
+            self.project_id = new_project.id
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Related Project',
+            'res_model': 'project.project',
+            'view_mode': 'form',
+            'res_id': self.project_id.id,
+            'target': 'current',
+        }
+
     @api.depends('cadence', 'year', 'quarter')
     def _compute_dates(self):
         for rec in self:

@@ -2,6 +2,6 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_okr_manager,okr.manager,model_okr_okr,p13n_okr.group_okr_manager,1,1,1,1
 access_obj_manager,obj.manager,model_okr_objective,p13n_okr.group_okr_manager,1,1,1,1
 access_kr_manager,kr.manager,model_okr_key_result,p13n_okr.group_okr_manager,1,1,1,1
-access_okr_user,okr.user,model_okr_okr,p13n_okr.group_okr_user,1,1,1,0
-access_obj_user,obj.user,model_okr_objective,p13n_okr.group_okr_user,1,1,1,0
-access_kr_user,kr.user,model_okr_key_result,p13n_okr.group_okr_user,1,1,1,0
+access_okr_user,okr.user,model_okr_okr,p13n_okr.group_okr_user,1,0,0,0
+access_obj_user,obj.user,model_okr_objective,p13n_okr.group_okr_user,1,0,0,0
+access_kr_user,kr.user,model_okr_key_result,p13n_okr.group_okr_user,1,0,0,0

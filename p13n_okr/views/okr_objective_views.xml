@@ -26,10 +26,13 @@
                     </div>
                     <group>
                         <group>
+                            <field name="description" placeholder="Descripción del Objetivo (opcional)"/>
                             <field name="responsible_id" options="{'no_create': True}"/>
                         </group>
                         <group>
-                            <field name="progress" widget="percentpie"/> </group>
+                            <field name="type_obj" widget="selection"/>
+                            <field name="progress" widget="percentpie"/> 
+                        </group>
                     </group>
                     <notebook>
                         <page string="Key Results (KRs)" name="key_results">

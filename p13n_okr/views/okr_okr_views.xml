@@ -28,6 +28,7 @@
                             <field name="name"/>
                         </h1>
                     </div>
+                    <button name="action_create_project" string="Create Project" type="object" class="oe_highlight"/>
                     <group>
                         <group name="main_details">
                             <field name="level"/>
