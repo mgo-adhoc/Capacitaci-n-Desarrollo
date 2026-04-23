@@ -19,118 +19,107 @@
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
     
-    <!-- creo un manager que hereda los permisos del user -->
+    <!-- creo un manager -->
     <record id="group_okr_manager" model="res.groups">
         <field name="name">Manager</field>
         <field name="privilege_id" ref="res_groups_privilege_okr"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 
-    <record id="rule_okr_okr_user_can_edit" model="ir.rule">
+
+    <record id="rule_okr_read_all" model="ir.rule">
+        <field name="name">OKR: Users can read all OKRs</field>
+        <field name="model_id" ref="model_okr_okr"/>
+        <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="rule_okr_edit_own" model="ir.rule">
         <field name="name">OKR: Users can edit their own OKRs</field>
         <field name="model_id" ref="model_okr_okr"/>
         <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
         <field name="perm_read" eval="1"/>
         <field name="perm_write" eval="1"/>
-        <field name="perm_create" eval="1"/>
+        <field name="perm_create" eval="0"/>
         <field name="perm_unlink" eval="0"/>
         <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
     </record>
 
-    <!-- reglas para cumplir con el req de que un usuario pueda editar sus propios OKR, Objetivos y Resultados Clave -->
-    <!-- <record id="rule_okr_okr_responsible_edit" model="ir.rule">
-            <field name="name">Responsible can edit own OKR</field>
-            <field name="model_id" ref="model_okr_okr"/>
-            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="1"/>
-            <field name="perm_create" eval="1"/>
-            <field name="perm_unlink" eval="0"/>
-            <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
-        </record>
+    <record id="rule_obj_read_all" model="ir.rule">
+        <field name="name">Objective: Users can read all Objectives</field>
+        <field name="model_id" ref="model_okr_objective"/>
+        <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
 
-        <record id="rule_okr_read_all" model="ir.rule">
-            <field name="name">Users can read all OKR</field>
-            <field name="model_id" ref="model_okr_okr"/>
-            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="0"/>
-            <field name="perm_create" eval="0"/>
-            <field name="perm_unlink" eval="0"/>
-        </record>
+    <record id="rule_obj_edit_own" model="ir.rule">
+        <field name="name">Objective: Users can edit their own Objectives</field>
+        <field name="model_id" ref="model_okr_objective"/>
+        <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
+    </record>
 
-        <record id="rule_okr_objective_responsible_edit" model="ir.rule">
-            <field name="name">Responsible can edit own Objective</field>
-            <field name="model_id" ref="model_okr_objective"/>
-            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="1"/>
-            <field name="perm_create" eval="1"/>
-            <field name="perm_unlink" eval="0"/>
-            <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
-        </record>
+    <record id="rule_kr_read_all" model="ir.rule">
+        <field name="name">KR: Users can read all Key Results</field>
+        <field name="model_id" ref="model_okr_key_result"/>
+        <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
 
-        <record id="rule_obj_read_all" model="ir.rule">
-            <field name="name">Users can read all Objectives</field>
-            <field name="model_id" ref="model_okr_objective"/>
-            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="0"/>
-            <field name="perm_create" eval="0"/>
-            <field name="perm_unlink" eval="0"/>
-        </record>
+    <record id="rule_kr_edit_own" model="ir.rule">
+        <field name="name">KR: Users can edit their own Key Results</field>
+        <field name="model_id" ref="model_okr_key_result"/>
+        <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
+    </record>
 
-        <record id="rule_okr_key_result_responsible_edit" model="ir.rule">
-            <field name="name">Responsible can edit own Key Result</field>
-            <field name="model_id" ref="model_okr_key_result"/>
-            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="1"/>
-            <field name="perm_create" eval="1"/>
-            <field name="perm_unlink" eval="0"/>
-            <field name="domain_force">[('responsible_id.user_id', '=', user.id)]</field>
-        </record>
+    <!-- Managers: full access to all OKR-related models -->
+    <record id="rule_okr_manage_all" model="ir.rule">
+        <field name="name">Managers can manage all OKR</field>
+        <field name="model_id" ref="model_okr_okr"/>
+        <field name="groups" eval="[(4, ref('group_okr_manager'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
 
-        <record id="rule_kr_read_all" model="ir.rule">
-            <field name="name">Users can read all Key Results</field>
-            <field name="model_id" ref="model_okr_key_result"/>
-            <field name="groups" eval="[(4, ref('group_okr_user'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="0"/>
-            <field name="perm_create" eval="0"/>
-            <field name="perm_unlink" eval="0"/>
-        </record>
+    <record id="rule_obj_manage_all" model="ir.rule">
+        <field name="name">Managers can manage all Objectives</field>
+        <field name="model_id" ref="model_okr_objective"/>
+        <field name="groups" eval="[(4, ref('group_okr_manager'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
 
-        
-        <record id="rule_okr_manage_all" model="ir.rule">
-            <field name="name">Managers can manage all OKR</field>
-            <field name="model_id" ref="model_okr_okr"/>
-            <field name="groups" eval="[(4, ref('group_okr_manager'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="1"/>
-            <field name="perm_create" eval="1"/>
-            <field name="perm_unlink" eval="1"/>
-        </record>
-
-        <record id="rule_obj_manage_all" model="ir.rule">
-            <field name="name">Managers can manage all Objectives</field>
-            <field name="model_id" ref="model_okr_objective"/>
-            <field name="groups" eval="[(4, ref('group_okr_manager'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="1"/>
-            <field name="perm_create" eval="1"/>
-            <field name="perm_unlink" eval="1"/>
-        </record>
-
-        <record id="rule_kr_manage_all" model="ir.rule">
-            <field name="name">Managers can manage all Key Results</field>
-            <field name="model_id" ref="model_okr_key_result"/>
-            <field name="groups" eval="[(4, ref('group_okr_manager'))]"/>
-            <field name="perm_read" eval="1"/>
-            <field name="perm_write" eval="1"/>
-            <field name="perm_create" eval="1"/>
-            <field name="perm_unlink" eval="1"/>
-        </record> -->
+    <record id="rule_kr_manage_all" model="ir.rule">
+        <field name="name">Managers can manage all Key Results</field>
+        <field name="model_id" ref="model_okr_key_result"/>
+        <field name="groups" eval="[(4, ref('group_okr_manager'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
 
         <!-- <record id="rule_okr_manage_all" model="ir.rule">
             <field name="name">Managers can manage all OKR</field>
