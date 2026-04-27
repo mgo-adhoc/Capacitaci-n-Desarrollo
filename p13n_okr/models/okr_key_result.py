@@ -14,6 +14,7 @@ class OkrKeyResult(models.Model):
     current_value = fields.Float('Current', default=0.0)
     weight = fields.Float('Weight', default=1.0)
     progress = fields.Float('Progress (%)', compute='_compute_progress', store=True)
+    task_ids = fields.One2many('project.task', 'kr_id', string='Tasks')
 
     @api.depends('current_value', 'target_value')
     def _compute_progress(self):

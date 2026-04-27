@@ -22,6 +22,7 @@ class OkrObjective(models.Model):
 
     kr_ids = fields.One2many('okr.key_result', 'objective_id', string='Key Results')
     progress = fields.Float('Total Progress', compute='_compute_progress', store=True)
+    task_ids = fields.One2many('project.task', 'objective_id', string='Tasks')
     
     @api.depends('kr_ids.progress', 'kr_ids.weight', 'kr_ids.state')
     def _compute_progress(self):

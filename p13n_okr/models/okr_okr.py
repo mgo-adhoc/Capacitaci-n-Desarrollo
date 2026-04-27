@@ -9,6 +9,7 @@ class OkrOKR(models.Model):
 
     name = fields.Char('Title', required=True)
     level = fields.Selection([('organization', 'Organization'),('team', 'Team'),('individual', 'Individual')], required=True, default='team')
+    team_id = fields.Many2one('hr.department', string='Team')
 
     responsible_id = fields.Many2one('hr.employee', string='Responsible')
     parent_id = fields.Many2one('okr.okr', string='Parent OKR')

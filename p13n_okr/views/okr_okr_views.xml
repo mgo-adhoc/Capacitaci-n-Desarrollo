@@ -7,6 +7,7 @@
             <list string="OKRs">
                 <field name="name"/>
                 <field name="level" widget="badge" decoration-info="level == 'organization'" decoration-warning="level == 'team'" decoration-success="level == 'individual'"/>
+                <field name="team_id" optional="hide"/>
                 <field name="responsible_id" widget="many2one_avatar_user"/>
                 <field name="cadence"/>
                 <field name="date_start"/>
@@ -32,6 +33,7 @@
                     <group>
                         <group name="main_details">
                             <field name="level"/>
+                            <field name="team_id" invisible="level != 'team'"/>
                             <field name="responsible_id" widget="many2one_avatar_user"/>
                             <field name="parent_id" placeholder="Parent OKR (Hierarchy)"/>
                         </group>
