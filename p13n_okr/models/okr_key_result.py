@@ -16,6 +16,8 @@ class OkrKeyResult(models.Model):
     progress = fields.Float('Progress (%)', compute='_compute_progress', store=True)
     task_ids = fields.One2many('project.task', 'kr_id', string='Tasks')
 
+    okr_id = fields.Many2one('okr.okr', related='objective_id.okr_id', string='Related OKR', store=True, readonly=True) # store=true para agrupar
+
     @api.depends('current_value', 'target_value')
     def _compute_progress(self):
         for kr in self:

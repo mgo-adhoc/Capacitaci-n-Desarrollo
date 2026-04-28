@@ -6,6 +6,12 @@ from odoo import api, fields, models
 class OkrOKR(models.Model):
     _name = 'okr.okr'
     _description = 'OKR'
+    # Agrego esto para poder ver lista de arbol
+    _parent_name = 'parent_id' # actibolva el ar
+    _parent_store = True
+    _order = 'parent_path'
+
+    parent_path = fields.Char(index=True, unaccent=False) # para poder ordenar por jerarquia
 
     name = fields.Char('Title', required=True)
     level = fields.Selection([('organization', 'Organization'),('team', 'Team'),('individual', 'Individual')], required=True, default='team')

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_okr_tree_full" model="ir.ui.view">
+        <field name="name">okr.key.result.tree.full</field>
+        <field name="model">okr.key_result</field>
+        <field name="arch" type="xml">
+            <list string="Vista Árbol OKR" expand="1" default_group_by="okr_id,objective_id">
+                <field name="okr_id" column_invisible="1"/>
+                <field name="objective_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'active'"
+                       decoration-muted="state == 'draft'"/>
+                <field name="current_value"/>
+                <field name="target_value"/>
+                <field name="progress" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_okr_tree_full" model="ir.actions.act_window">
+        <field name="name">Vista Árbol OKR</field>
+        <field name="res_model">okr.key_result</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_okr_tree_full"/>
+        <field name="context">{'group_by': ['okr_id', 'objective_id']}</field>
+    </record>
+</odoo>

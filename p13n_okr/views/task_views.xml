@@ -5,9 +5,8 @@
         <field name="inherit_id" ref="project.view_task_form2"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='project_id']" position="after">
-                <field name="objective_id" options="{'no_create': True}"/>
-                <field name="kr_id" options="{'no_create': True}" 
-                       invisible="not objective_id"/>
+                <field name="kr_id" options="{'no_create': True}"/>
+                <field name="objective_id" options="{'no_create': True}" invisible="kr_id" readonly="objective_id"/>
             </xpath>
         </field>
     </record>

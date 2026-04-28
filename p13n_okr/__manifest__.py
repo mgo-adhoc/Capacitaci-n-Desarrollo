@@ -11,6 +11,7 @@
         'views/okr_okr_views.xml',
         'views/okr_objective_views.xml',
         'views/okr_key_result_views.xml',
+        'views/okr_tree_views.xml',
         'views/okr_menus.xml',
         'views/task_views.xml'
     ],

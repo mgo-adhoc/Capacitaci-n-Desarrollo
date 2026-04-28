@@ -8,4 +8,9 @@
     <menuitem id="menu_okr_key_result" name="Key Results (KRs)" parent="menu_okr_main" action="action_okr_key_result" sequence="20"/>
 
     <menuitem id="menu_okr_config" name="Configuración" parent="menu_okr_root" sequence="100"/>
+    <menuitem id="menu_okr_tree"
+          name="Vista Árbol"
+          parent="menu_okr_main"
+          action="action_okr_tree_full"
+          sequence="3"/>
 </odoo>
