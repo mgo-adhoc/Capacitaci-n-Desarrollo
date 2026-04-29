@@ -11,6 +11,6 @@
     <menuitem id="menu_okr_tree"
           name="Vista Árbol"
           parent="menu_okr_main"
-          action="action_okr_tree_full"
+          action="action_okr_tree_owl"
           sequence="3"/>
 </odoo>

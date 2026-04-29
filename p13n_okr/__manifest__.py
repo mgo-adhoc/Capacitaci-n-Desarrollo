@@ -15,6 +15,12 @@
         'views/okr_menus.xml',
         'views/task_views.xml'
     ],
+    'assets': {
+        'web.assets_backend': [
+            'p13n_okr/static/src/js/okr_tree_view.js',
+            'p13n_okr/static/src/xml/okr_tree_view.xml',
+        ],
+    },
     'installable': True,
     'application': True,
 }

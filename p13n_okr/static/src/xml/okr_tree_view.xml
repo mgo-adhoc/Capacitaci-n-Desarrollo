@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+<t t-name="p13n_okr.OkrTreeView" owl="1"> <!-- Mismo que static template del js -->
+<div class="o_action o_list_view"> <!-- clase de odoo que ponen en forma de vista -->
+
+    <!-- barra de arriba con el titulo -->
+    <div class="o_control_panel_main_buttons d-flex align-items-center gap-2 p-3 border-bottom">
+        <h4 class="mb-0"><i class="fa fa-bullseye me-2 text-primary"/>Vista Árbol OKR</h4>
+    </div>
+
+    <!-- spinner que se muestra en la carga durante el onwillstart -->
+    <t t-if="state.loading">
+        <div class="d-flex justify-content-center align-items-center" style="height:200px">
+            <i class="fa fa-spinner fa-spin fa-2x text-primary"/>
+        </div>
+    </t>
+
+    <!-- Árbol -->
+    <div t-else="" class="p-3">
+        <t t-foreach="state.okrs" t-as="okr" t-key="okr.id">
+            <div class="card mb-3 shadow-sm">
+
+                <!-- Cabecera OKR -->
+                <div class="card-header d-flex align-items-center gap-2 bg-primary text-white"
+                     style="cursor:pointer"
+                     t-on-click="() => this.toggle('okr_' + okr.id)">
+                    <i t-attf-class="fa fa-fw #{isOpen('okr_' + okr.id) ? 'fa-chevron-down' : 'fa-chevron-right'}"/>
+                    <span class="fw-bold fs-6" t-out="okr.name"/>
+                    <span class="badge bg-white text-primary ms-1" t-out="okr.level"/>
+                    <span t-if="okr.date_start" class="ms-auto small opacity-75">
+                        <i class="fa fa-calendar me-1"/>
+                        <t t-out="okr.date_start"/> → <t t-out="okr.date_end"/>
+                    </span>
+                    <button class="btn btn-sm btn-light ms-2 py-0"
+                            t-on-click.stop="() => this.openRecord('okr.okr', okr.id)">
+                        <i class="fa fa-external-link"/>
+                    </button>
+                </div>
+
+                <!-- Objetivos -->
+                <div t-if="isOpen('okr_' + okr.id)" class="card-body p-0">
+                    <t t-if="okr.objectives.length === 0">
+                        <p class="text-muted p-3 mb-0"><i class="fa fa-info-circle me-1"/>Sin objetivos</p>
+                    </t>
+                    <t t-foreach="okr.objectives" t-as="obj" t-key="obj.id">
+                        <div class="border-bottom">
+
+                            <!-- Fila Objetivo -->
+                            <div class="d-flex align-items-center gap-2 px-3 py-2 bg-light"
+                                 style="cursor:pointer"
+                                 t-on-click="() => this.toggle('obj_' + obj.id)">
+                                <i class="fa fa-fw fa-circle-o ms-3 text-warning"/>
+                                <i t-attf-class="fa fa-fw #{isOpen('obj_' + obj.id) ? 'fa-chevron-down' : 'fa-chevron-right'} text-muted"/>
+                                <span class="fw-semibold" t-out="obj.name"/>
+                                <span t-if="obj.type_obj === 'aspirational'"
+                                      class="badge bg-info ms-1">aspiracional</span>
+                                <!-- Barra de progreso -->
+                                <div class="ms-auto d-flex align-items-center gap-2">
+                                    <div class="progress" style="width:120px;height:8px">
+                                        <div class="progress-bar bg-warning"
+                                             t-attf-style="width:#{obj.progress}%"/>
+                                    </div>
+                                    <small class="text-muted" t-out="Math.round(obj.progress) + '%'"/>
+                                    <button class="btn btn-sm btn-outline-secondary py-0"
+                                            t-on-click.stop="() => this.openRecord('okr.objective', obj.id)">
+                                        <i class="fa fa-external-link"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Key Results -->
+                            <div t-if="isOpen('obj_' + obj.id)">
+                                <t t-if="obj.krs.length === 0">
+                                    <p class="text-muted px-5 py-2 mb-0"><i class="fa fa-info-circle me-1"/>Sin KRs</p>
+                                </t>
+                                <t t-foreach="obj.krs" t-as="kr" t-key="kr.id">
+                                    <div class="d-flex align-items-center gap-2 px-3 py-2 border-top"
+                                         style="cursor:pointer; padding-left:4rem !important"
+                                         t-on-click="() => this.openRecord('okr.key_result', kr.id)">
+                                        <i class="fa fa-key fa-fw ms-5 text-secondary"/>
+                                        <span t-out="kr.name"/>
+                                        <div class="ms-auto d-flex align-items-center gap-2">
+                                            <small class="text-muted">
+                                                <t t-out="kr.current_value"/> / <t t-out="kr.target_value"/>
+                                            </small>
+                                            <div class="progress" style="width:80px;height:8px">
+                                                <div class="progress-bar bg-success"
+                                                     t-attf-style="width:#{kr.progress}%"/>
+                                            </div>
+                                            <small t-out="Math.round(kr.progress) + '%'" class="text-muted"/>
+                                            <span t-attf-class="badge #{stateClass(kr.state)}"
+                                                  t-out="kr.state"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+
+                        </div>
+                    </t>
+                </div>
+
+            </div>
+        </t>
+
+        <div t-if="state.okrs.length === 0" class="text-center text-muted py-5">
+            <i class="fa fa-bullseye fa-3x mb-3"/>
+            <p>No hay OKRs cargados</p>
+        </div>
+    </div>
+
+</div>
+</t>
+</templates>
