@@ -3,7 +3,7 @@ from odoo import api, fields, models
 
 class OkrObjective(models.Model):
     _name = 'okr.objective'
-    _description = 'Objetivo OKR'
+    _description = 'OKR Objective'
 
     name = fields.Char(string='Objective', required=True)
     description = fields.Text()
@@ -16,9 +16,9 @@ class OkrObjective(models.Model):
     type_obj = fields.Selection([('committed', 'Committed'), ('aspirational', 'Aspirational')], string='Type', default='committed')
 
     # para empezar a implementar en otra stage
-    video_url_config = fields.Char(string='Video de Configuración')
-    video_url_mid = fields.Char(string='Video de Mitad de Q')
-    video_url_end = fields.Char(string='Video de Presentación')
+    video_url_config = fields.Char(string='Setup Video')
+    video_url_mid = fields.Char(string='Mid-Q Video')
+    video_url_end = fields.Char(string='Presentation Video')
 
     kr_ids = fields.One2many('okr.key_result', 'objective_id', string='Key Results')
     progress = fields.Float('Total Progress', compute='_compute_progress', store=True)

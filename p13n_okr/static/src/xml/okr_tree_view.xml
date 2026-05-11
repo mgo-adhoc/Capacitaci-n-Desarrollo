@@ -5,7 +5,7 @@
 
     <!-- barra de arriba con el titulo -->
     <div class="o_control_panel_main_buttons d-flex align-items-center gap-2 p-3 border-bottom">
-        <h4 class="mb-0"><i class="fa fa-bullseye me-2 text-primary"/>Vista Árbol OKR</h4>
+        <h4 class="mb-0"><i class="fa fa-bullseye me-2 text-primary"/>OKR Tree View</h4>
     </div>
 
     <!-- spinner que se muestra en la carga durante el onwillstart -->
@@ -40,7 +40,7 @@
                 <!-- Objetivos -->
                 <div t-if="isOpen('okr_' + okr.id)" class="card-body p-0">
                     <t t-if="okr.objectives.length === 0">
-                        <p class="text-muted p-3 mb-0"><i class="fa fa-info-circle me-1"/>Sin objetivos</p>
+                        <p class="text-muted p-3 mb-0"><i class="fa fa-info-circle me-1"/>No objectives</p>
                     </t>
                     <t t-foreach="okr.objectives" t-as="obj" t-key="obj.id">
                         <div class="border-bottom">
@@ -52,8 +52,8 @@
                                 <i class="fa fa-fw fa-circle-o ms-3 text-warning"/>
                                 <i t-attf-class="fa fa-fw #{isOpen('obj_' + obj.id) ? 'fa-chevron-down' : 'fa-chevron-right'} text-muted"/>
                                 <span class="fw-semibold" t-out="obj.name"/>
-                                <span t-if="obj.type_obj === 'aspirational'"
-                                      class="badge bg-info ms-1">aspiracional</span>
+                                  <span t-if="obj.type_obj === 'aspirational'"
+                                      class="badge bg-info ms-1">aspirational</span>
                                 <!-- Barra de progreso -->
                                 <div class="ms-auto d-flex align-items-center gap-2">
                                     <div class="progress" style="width:120px;height:8px">
@@ -71,7 +71,7 @@
                             <!-- Key Results -->
                             <div t-if="isOpen('obj_' + obj.id)">
                                 <t t-if="obj.krs.length === 0">
-                                    <p class="text-muted px-5 py-2 mb-0"><i class="fa fa-info-circle me-1"/>Sin KRs</p>
+                                    <p class="text-muted px-5 py-2 mb-0"><i class="fa fa-info-circle me-1"/>No KRs</p>
                                 </t>
                                 <t t-foreach="obj.krs" t-as="kr" t-key="kr.id">
                                     <div class="d-flex align-items-center gap-2 px-3 py-2 border-top"
@@ -104,7 +104,7 @@
 
         <div t-if="state.okrs.length === 0" class="text-center text-muted py-5">
             <i class="fa fa-bullseye fa-3x mb-3"/>
-            <p>No hay OKRs cargados</p>
+            <p>No OKRs loaded</p>
         </div>
     </div>
 

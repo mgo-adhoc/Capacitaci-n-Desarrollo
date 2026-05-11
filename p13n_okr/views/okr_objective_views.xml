@@ -4,7 +4,7 @@
         <field name="name">okr.objective.tree</field>
         <field name="model">okr.objective</field>
         <field name="arch" type="xml">
-            <list string="Objetivos">
+            <list string="Objectives">
                 <field name="name"/>
                 <field name="responsible_id"/>
                 <field name="progress" widget="progressbar"/> </list>
@@ -15,18 +15,18 @@
         <field name="name">okr.objective.form</field>
         <field name="model">okr.objective</field>
         <field name="arch" type="xml">
-            <form string="Objetivo">
+            <form string="Objective">
                 <header>
                     </header>
                 <sheet>
                     <div class="oe_title">
                         <h1>
-                            <field name="name" placeholder="Ej: Robustez del Equipo de Consultoría"/>
+                            <field name="name" placeholder="Eg: Consulting Team Robustness"/>
                         </h1>
                     </div>
                     <group>
                         <group>
-                            <field name="description" placeholder="Descripción del Objetivo (opcional)"/>
+                            <field name="description" placeholder="Objective Description (optional)"/>
                             <field name="responsible_id" options="{'no_create': True}"/>
                         </group>
                         <group>
@@ -46,7 +46,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Tareas relacionadas" name="tasks">
+                        <page string="Related Tasks" name="tasks">
                             <field name="task_ids">
                                 <!-- <tree editable="bottom">
                                     <field name="name"/>
@@ -56,11 +56,11 @@
                                 </tree> -->
                             </field>
                         </page>
-                        <page string="Seguimiento (Videos)" name="videos">
+                        <page string="Tracking (Videos)" name="videos">
                             <group>
-                                <field name="video_url_config" widget="url" placeholder="Link Loom Configuración"/>
-                                <field name="video_url_mid" widget="url" placeholder="Link Loom Seguimiento"/>
-                                <field name="video_url_end" widget="url" placeholder="Link Loom Cierre"/>
+                                <field name="video_url_config" widget="url" placeholder="Loom Link Configuration"/>
+                                <field name="video_url_mid" widget="url" placeholder="Loom Link Tracking"/>
+                                <field name="video_url_end" widget="url" placeholder="Loom Link End"/>
                             </group>
                         </page>
                     </notebook>
@@ -70,7 +70,7 @@
     </record>
 
     <record id="action_okr_objective" model="ir.actions.act_window">
-        <field name="name">Objetivos</field>
+        <field name="name">Objectives</field>
         <field name="res_model">okr.objective</field>
         <field name="view_mode">list,form</field>
     </record>

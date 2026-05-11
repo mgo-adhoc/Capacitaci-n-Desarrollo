@@ -4,7 +4,7 @@
         <field name="name">okr.key.result.tree.full</field>
         <field name="model">okr.key_result</field>
         <field name="arch" type="xml">
-            <list string="Vista Árbol OKR" expand="1" default_group_by="okr_id,objective_id">
+            <list string="OKR Tree View" expand="1" default_group_by="okr_id,objective_id">
                 <field name="okr_id" column_invisible="1"/>
                 <field name="objective_id" column_invisible="1"/>
                 <field name="name"/>
@@ -21,7 +21,7 @@
     </record>
 
     <!-- <record id="action_okr_tree_full" model="ir.actions.act_window">
-        <field name="name">Vista Árbol OKR</field>
+        <field name="name">OKR Tree View</field>
         <field name="res_model">okr.key_result</field>
         <field name="view_mode">list,form</field>
         <field name="view_id" ref="view_okr_tree_full"/>
@@ -29,7 +29,7 @@
     </record> -->
 
     <record id="action_okr_tree_owl" model="ir.actions.client">
-        <field name="name">Vista Arbol OKR</field>
+        <field name="name">OKR Tree View</field>
         <field name="tag">p13n_okr.okr_tree_view</field>
     </record>
 </odoo>

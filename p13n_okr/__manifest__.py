@@ -1,7 +1,7 @@
 {
     'name': 'Adhoc OKRs',
     'version': '1.0',
-    'summary': 'Gestión de Objetivos y Resultados Clave',
+    'summary': 'Objectives and Key Results Management',
     'author': 'ADHOC SA',
     'license': 'AGPL-3',
     'depends': ['base', 'hr', 'project'],
